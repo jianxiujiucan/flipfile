@@ -12,6 +12,8 @@ import { HttpError } from './utils/httpError';
 
 const app = express();
 
+// Nginx 只转发一层代理，确保限次统计使用真实访客 IP。
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 

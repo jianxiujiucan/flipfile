@@ -1,6 +1,13 @@
 import { useAuthStore } from '../stores/auth';
 import type { AuthResponse, ConvertResponse } from '../types';
 
+const API_BASE = `${import.meta.env.BASE_URL}api`;
+
+/** 把后端返回的根路径 API 地址转换为当前部署子路径下的地址。 */
+function withBasePath(url: string): string {
+  return url.startsWith('/api/') ? `${import.meta.env.BASE_URL}${url.slice(1)}` : url;
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -40,10 +47,10 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 
 export const authApi = {
   login(account: string, password: string): Promise<AuthResponse> {
-    return postJson<AuthResponse>('/api/auth/login', { account, password });
+    return postJson<AuthResponse>(`${API_BASE}/auth/login`, { account, password });
   },
   register(username: string, email: string, password: string): Promise<AuthResponse> {
-    return postJson<AuthResponse>('/api/auth/register', { username, email, password });
+    return postJson<AuthResponse>(`${API_BASE}/auth/register`, { username, email, password });
   },
 };
 
@@ -57,7 +64,7 @@ export async function convertFile(
   form.append('file', file);
   for (const [k, v] of Object.entries(params)) form.append(k, v);
 
-  const res = await fetch(`/api/convert/${tool}`, {
+  const res = await fetch(`${API_BASE}/convert/${tool}`, {
     method: 'POST',
     headers: authHeader(),
     body: form,
@@ -69,7 +76,7 @@ export async function convertFile(
 /** 触发浏览器下载 */
 export function triggerDownload(url: string, filename: string): void {
   const a = document.createElement('a');
-  a.href = url;
+  a.href = withBasePath(url);
   a.download = filename;
   document.body.appendChild(a);
   a.click();

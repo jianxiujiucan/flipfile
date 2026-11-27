@@ -1,0 +1,23 @@
+name: Deploy FlipFile
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: flipfile-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy on the production server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.FLIPFILE_DEPLOY_HOST }}
+          username: ${{ secrets.FLIPFILE_DEPLOY_USER }}
+          key: ${{ secrets.FLIPFILE_DEPLOY_KEY }}
+          port: ${{ secrets.FLIPFILE_DEPLOY_PORT }}
+          script: /opt/flipfile/deploy.sh

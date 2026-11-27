@@ -8,7 +8,7 @@ const DEFAULT_DESC =
   'FlipFile 免费在线文件转换工具：PDF 转 Word、图片格式互转、图片压缩、PDF 压缩。打开即用，无需注册，转换完成后自动删除文件。';
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',

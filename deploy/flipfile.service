@@ -1,0 +1,22 @@
+[Unit]
+Description=FlipFile web application
+After=network.target mysqld.service
+Wants=mysqld.service
+
+[Service]
+Type=simple
+User=flipfile
+Group=flipfile
+WorkingDirectory=/opt/flipfile/app/server
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/flipfile/flipfile.env
+ExecStart=/usr/local/bin/node dist/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
