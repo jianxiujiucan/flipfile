@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { tools } from '../config/tools';
+import { computed } from "vue";
+import { tools } from "../config/tools";
 
-const pdfTools = computed(() => tools.filter((t) => t.category === 'pdf'));
-const imageTools = computed(() => tools.filter((t) => t.category === 'image'));
-const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
+const pdfTools = computed(() => tools.filter((t) => t.category === "pdf"));
+const imageTools = computed(() => tools.filter((t) => t.category === "image"));
+const htmlTools = computed(() => tools.filter((t) => t.category === "html"));
 </script>
 
 <template>
@@ -12,10 +12,6 @@ const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
     <!-- Hero -->
     <section class="hero">
       <h1>免费好用的<em>在线文件转换</em>工具</h1>
-      <p>
-        PDF 与 Word 互转、图片格式互转、图片与 PDF 压缩，打开网页即用，
-        无需注册，转换完成后文件自动删除。
-      </p>
       <div class="hero-badges">
         <span>打开即用，3 秒开始转换</span>
         <span>免注册，不强制登录</span>
@@ -28,7 +24,12 @@ const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
       <h2 class="section-title">PDF 工具</h2>
       <p class="section-sub">PDF 与 Word、图片互转，PDF 压缩</p>
       <div class="tools-grid">
-        <RouterLink v-for="t in pdfTools" :key="t.key" :to="t.path" class="tool-card">
+        <RouterLink
+          v-for="t in pdfTools"
+          :key="t.key"
+          :to="t.path"
+          class="tool-card"
+        >
           <span class="badge">{{ t.badge }}</span>
           <h3>{{ t.shortTitle }}</h3>
           <p>{{ t.intro.slice(0, 36) }}…</p>
@@ -41,7 +42,12 @@ const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
       <h2 class="section-title">图片工具</h2>
       <p class="section-sub">JPG / PNG / WEBP 互转，图片压缩</p>
       <div class="tools-grid">
-        <RouterLink v-for="t in imageTools" :key="t.key" :to="t.path" class="tool-card">
+        <RouterLink
+          v-for="t in imageTools"
+          :key="t.key"
+          :to="t.path"
+          class="tool-card"
+        >
           <span class="badge">{{ t.badge }}</span>
           <h3>{{ t.shortTitle }}</h3>
           <p>{{ t.intro.slice(0, 36) }}…</p>
@@ -52,9 +58,16 @@ const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
     <!-- HTML 工具 -->
     <section class="section container">
       <h2 class="section-title">HTML 工具</h2>
-      <p class="section-sub">HTML 网页转 PDF、转图片（AI 生成的 HTML 好搭档）</p>
+      <p class="section-sub">
+        HTML 网页转 PDF、转图片（AI 生成的 HTML 好搭档）
+      </p>
       <div class="tools-grid">
-        <RouterLink v-for="t in htmlTools" :key="t.key" :to="t.path" class="tool-card">
+        <RouterLink
+          v-for="t in htmlTools"
+          :key="t.key"
+          :to="t.path"
+          class="tool-card"
+        >
           <span class="badge">{{ t.badge }}</span>
           <h3>{{ t.shortTitle }}</h3>
           <p>{{ t.intro.slice(0, 36) }}…</p>
@@ -80,7 +93,9 @@ const htmlTools = computed(() => tools.filter((t) => t.category === 'html'));
         <div class="feature">
           <span class="icon">🔒</span>
           <h3>隐私安全</h3>
-          <p>文件在转换完成下载后立即从服务器自动删除，我们不留存你的任何文件。</p>
+          <p>
+            文件在转换完成下载后立即从服务器自动删除，我们不留存你的任何文件。
+          </p>
         </div>
       </div>
     </section>

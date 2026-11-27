@@ -146,6 +146,7 @@ input {
 
 .side-group-title .side-label {
   color: var(--text);
+  font-size: 16px;
 }
 
 .side-label.collapsed {

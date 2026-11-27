@@ -54,6 +54,14 @@ export const authApi = {
   },
 };
 
+/** 获取服务器当前年份，用于页脚版权信息。 */
+export async function getServerYear(): Promise<number> {
+  const res = await fetch(`${API_BASE}/site-info`);
+  if (!res.ok) await parseError(res);
+  const data = (await res.json()) as { currentYear: number };
+  return data.currentYear;
+}
+
 /** 上传文件并转换，返回下载地址 */
 export async function convertFile(
   tool: string,

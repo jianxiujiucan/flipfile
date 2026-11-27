@@ -20,6 +20,9 @@ app.use(express.json({ limit: '1mb' }));
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, name: 'FlipFile API' });
 });
+app.get('/api/site-info', (_req, res) => {
+  res.json({ currentYear: new Date().getFullYear() });
+});
 if (config.authEnabled) {
   app.use('/api/auth', authRoutes);
 }
