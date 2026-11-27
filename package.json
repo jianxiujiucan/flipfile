@@ -1,0 +1,62 @@
+{
+  "name": "flipfile-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FlipFile 桌面版：免费文件转换工具",
+  "main": "electron/main.js",
+  "scripts": {
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "build": "npm run build:client && npm run build:server",
+    "icon": "node electron/build-icon.js",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && npm run icon && electron-builder"
+  },
+  "build": {
+    "appId": "com.flipfile.app",
+    "productName": "FlipFile",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "!electron/build-icon.js"
+    ],
+    "extraResources": [
+      {
+        "from": "server/dist",
+        "to": "server/dist"
+      },
+      {
+        "from": "server/node_modules",
+        "to": "server/node_modules"
+      },
+      {
+        "from": "server/.env",
+        "to": "server/.env"
+      },
+      {
+        "from": "client/dist",
+        "to": "client/dist"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FlipFile-便携版.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3"
+  }
+}
