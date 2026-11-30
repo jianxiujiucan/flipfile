@@ -1,6 +1,6 @@
 # FlipFile — 免费在线文件转换工具
 
-Vue 3 + TypeScript + Express + MySQL 实现的在线文件转换工具 MVP。
+Vue 3 + TypeScript + MySQL 实现的在线文件转换工具 MVP。
 
 **功能**：PDF↔Word、PDF↔图片、JPG/PNG/WEBP 互转、图片压缩、PDF 压缩、**PDF 转 HTML（AI 视觉识别，高级功能）**。
 **特点**：打开即用、免注册（可登录）、不限转换次数 / 单文件 10MB、转换完成后文件自动删除（隐私优先）、每个工具独立 SEO 落地页。
@@ -12,7 +12,6 @@ Vue 3 + TypeScript + Express + MySQL 实现的在线文件转换工具 MVP。
 - **PDF 转 HTML**（`/pdf-to-html`）：Ghostscript 渲染页面 → 逐页调用视觉模型 → 合并为单个 HTML 文件，单次最多 5 页
 - **图片转 HTML**（`/image-to-html`）：JPG/PNG/WEBP 归一化为 PNG 后直接调视觉模型，适合文档照片、截图、海报转网页
 
-**使用门槛**：仅登录用户，占用每日免费额度（PDF 版额外限制单次最多 5 页）。
 **配置**：在 `server/.env` 中填入 `VISION_API_KEY`、`VISION_BASE_URL`、`VISION_MODEL`。已实测可用：
 - Kimi For Coding：`VISION_BASE_URL=https://api.kimi.com/coding/v1`，`VISION_MODEL=kimi-for-coding`
 - DeepSeek：`VISION_BASE_URL=https://api.deepseek.com/v1`，`VISION_MODEL=deepseek-flash`
