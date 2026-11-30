@@ -826,32 +826,487 @@ input {
   color: var(--text-muted);
 }
 
-/* ========== 响应式 ========== */
-@media (max-width: 900px) {
-  /* 窄屏（网页版）隐藏侧栏，桌面版窗口最小宽 1200 不会触发 */
-  .side-nav {
-    display: none;
-  }
+/* ========== 移动端导航 ========== */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
 }
 
-@media (max-width: 720px) {
-  .hero h1 {
-    font-size: 28px;
+.mobile-menu-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(20, 25, 40, 0.45);
+}
+
+.mobile-nav-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(84vw, 320px);
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 12px 0 36px rgba(20, 25, 40, 0.16);
+}
+
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: env(safe-area-inset-top) 12px 0 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+}
+
+.mobile-nav-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.mobile-nav-drawer .side-nav {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 12px 12px max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-drawer .side-item,
+.mobile-nav-drawer .side-group-title {
+  min-height: 44px;
+}
+
+.mobile-nav-fade-enter-active,
+.mobile-nav-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.mobile-nav-fade-enter-active .mobile-nav-drawer {
+  animation: mobile-nav-in 0.22s ease-out;
+}
+
+.mobile-nav-fade-leave-active .mobile-nav-drawer {
+  animation: mobile-nav-out 0.18s ease-in;
+}
+
+.mobile-nav-fade-enter-from,
+.mobile-nav-fade-leave-to {
+  opacity: 0;
+}
+
+@keyframes mobile-nav-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes mobile-nav-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.upload-action-mobile,
+.auth-label-short {
+  display: none;
+}
+
+.convert-card .sub,
+.result-meta > span,
+.error-text {
+  overflow-wrap: anywhere;
+}
+
+button,
+.upload-zone {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+.upload-zone:focus-visible {
+  outline: 3px solid rgba(79, 110, 247, 0.3);
+  outline-offset: 2px;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 900px) {
+  /* 桌面侧栏由可访问的移动端抽屉替代。 */
+  .app-body > .side-nav {
+    display: none;
   }
 
-  .tool-hero h1 {
-    font-size: 24px;
-  }
-
-  .header-inner {
-    gap: 14px;
+  .mobile-menu-btn {
+    display: inline-flex;
   }
 
   .nav {
     display: none;
   }
 
+  .auth-area {
+    margin-left: auto;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 901px) {
+  .mobile-nav-overlay {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .header-inner {
+    height: 56px;
+    gap: 8px;
+  }
+
+  .mobile-menu-btn {
+    margin-left: -8px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .auth-area {
+    gap: 6px;
+  }
+
+  .auth-area .btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .username {
+    min-width: 0;
+  }
+
+  .username-text {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding: 40px 16px 24px;
+  }
+
+  .hero h1 {
+    max-width: 420px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 28px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-badges {
+    gap: 6px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .section.container {
+    padding: 28px 16px;
+  }
+
+  .section-title {
+    font-size: 21px;
+  }
+
+  .section-sub {
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  .tools-grid,
+  .related .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tool-card,
+  .related .tool-card {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .tool-card .badge,
+  .related .tool-card .badge {
+    margin-bottom: 8px;
+    font-size: 26px;
+  }
+
+  .tool-card h3,
+  .related .tool-card h3 {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .tool-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature {
+    padding: 20px;
+  }
+
+  .tool-page {
+    padding: 30px 16px 44px;
+  }
+
+  .tool-hero {
+    margin-bottom: 24px;
+  }
+
+  .tool-hero h1 {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+
+  .tool-hero .intro {
+    font-size: 14px;
+  }
+
   .upload-zone {
-    padding: 40px 20px;
+    width: 100%;
+    padding: 40px 16px;
+    border-radius: 12px;
+  }
+
+  .upload-zone .upload-icon {
+    font-size: 38px;
+  }
+
+  .upload-zone .upload-main {
+    font-size: 16px;
+  }
+
+  .upload-zone .upload-hint {
+    max-width: 360px;
+    margin: 0 auto;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .upload-action-desktop {
+    display: none;
+  }
+
+  .upload-action-mobile {
+    display: inline;
+  }
+
+  .convert-card {
+    padding: 32px 18px;
+  }
+
+  .convert-card .btn-lg {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+  }
+
+  .result-meta {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .privacy-note {
+    line-height: 1.7;
+  }
+
+  .compression-panel {
+    padding: 16px;
+  }
+
+  .compression-options {
+    gap: 8px;
+  }
+
+  .compression-option {
+    min-height: 68px;
+    padding: 10px 4px;
+  }
+
+  .compression-option strong {
+    font-size: 13px;
+  }
+
+  .compression-option span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .quality-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 12px;
+  }
+
+  .quality-row input[type="range"] {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 24px;
+  }
+
+  .seo-content {
+    margin-top: 36px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .seo-content h2,
+  .related h2 {
+    font-size: 18px;
+  }
+
+  .related {
+    margin-top: 36px;
+  }
+
+  .dialog-mask {
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .dialog {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 28px 20px;
+    overflow-y: auto;
+  }
+
+  .dialog-close {
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .dialog-tabs button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .form-item input {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .dialog .btn {
+    min-height: 46px;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+    padding: 28px 16px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .footer-links {
+    gap: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-label-full,
+  .username-text {
+    display: none;
+  }
+
+  .auth-label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .tools-grid,
+  .related .tools-grid {
+    gap: 10px;
+  }
+
+  .tool-card,
+  .related .tool-card {
+    padding: 14px 12px;
+  }
+}
+
+@media (hover: none) {
+  .tool-card:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

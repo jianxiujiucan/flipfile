@@ -14,7 +14,7 @@ export interface StoredFile {
 
 const store = new Map<string, StoredFile>();
 
-/** 转换结果写入临时目录，返回一次性下载 id */
+/** 转换结果写入临时目录，返回有效期内可重试的下载 id */
 export async function saveResult(
   buffer: Buffer,
   filename: string,
@@ -28,12 +28,12 @@ export async function saveResult(
   return { id, size: buffer.length };
 }
 
-/** 取出下载信息（取出即从 Map 移除，下载完成后由调用方删文件） */
-export function takeResult(id: string): StoredFile | null {
+/** 读取下载信息；保留记录以支持手机下载管理器的 Range 请求和失败重试。 */
+export function getResult(id: string): StoredFile | null {
   const entry = store.get(id);
   if (!entry) return null;
-  store.delete(id);
   if (entry.expiresAt <= Date.now()) {
+    store.delete(id);
     void fs.unlink(entry.filePath).catch(() => {});
     return null;
   }

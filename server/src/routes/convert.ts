@@ -5,7 +5,7 @@ import { optionalAuth } from '../middleware/auth';
 import { quota } from '../middleware/quota';
 import { upload } from '../middleware/upload';
 import { getConverter } from '../services/converters';
-import { removeFile, saveResult, takeResult } from '../utils/fileStore';
+import { getResult, saveResult } from '../utils/fileStore';
 import { HttpError } from '../utils/httpError';
 
 const router = Router();
@@ -60,15 +60,18 @@ router.post(
   },
 );
 
-/** 下载接口：发送后立即删除文件（隐私卖点） */
+/** 下载接口：结果保留 10 分钟，允许 Range 请求和失败重试，到期自动删除。 */
 router.get('/download/:id', async (req, res, next) => {
   try {
-    const entry = takeResult(req.params.id);
+    const entry = getResult(req.params.id);
     if (!entry) {
       throw new HttpError(404, '文件不存在或已过期，请重新转换（转换完成后请尽快下载）');
     }
-    res.download(entry.filePath, entry.filename, () => {
-      void removeFile(entry);
+    // 临时文件以 UUID 保存且没有扩展名，必须显式返回转换器的 MIME，
+    // 否则 DOCX 会变成 application/octet-stream，部分手机无法识别。
+    res.type(entry.mime);
+    res.download(entry.filePath, entry.filename, (err) => {
+      if (err) next(err);
     });
   } catch (err) {
     next(err);

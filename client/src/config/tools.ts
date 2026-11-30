@@ -16,7 +16,7 @@ export const tools: Tool[] = [
     badge: "📄",
     category: "pdf",
     intro:
-      "把 PDF 文档转换成可编辑的 Word（.docx）文件，保留原有排版。上传后自动开始转换，转换完成立即下载，服务器不留存任何文件。",
+      "把 PDF 文档转换成可编辑的 Word（.docx）文件，保留原有排版。上传后自动开始转换，转换完成后即可下载，临时结果到期自动删除。",
     related: ["word-to-pdf", "pdf-compress", "pdf-to-jpg"],
   },
   {

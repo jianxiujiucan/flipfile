@@ -18,6 +18,10 @@ const errorMsg = ref('');
 const result = ref<ConvertResponse | null>(null);
 const quality = ref(70); // 图片压缩质量
 const downloaded = ref(false);
+// 手机浏览器可能拦截异步转换结束后的自动下载，保留在用户点击中触发。
+const isMobile =
+  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
 
 const compressionOptions = [
   { label: '轻度压缩', description: '画质优先', quality: 85 },
@@ -50,7 +54,7 @@ async function doConvert(file: File): Promise<void> {
       props.tool.key === 'image-compress' ? { quality: String(quality.value) } : {};
     result.value = await convertFile(props.tool.key, file, params);
     status.value = 'done';
-    download(); // 转换完成自动下载
+    if (!isMobile) download();
   } catch (err) {
     errorMsg.value = err instanceof Error ? err.message : '转换失败，请稍后再试';
     status.value = 'error';
@@ -62,9 +66,9 @@ async function doConvert(file: File): Promise<void> {
 }
 
 function download(): void {
-  if (!result.value || downloaded.value) return;
-  downloaded.value = true;
+  if (!result.value) return;
   triggerDownload(result.value.downloadUrl, result.value.filename);
+  downloaded.value = true;
 }
 
 function reset(): void {
@@ -129,10 +133,11 @@ function reset(): void {
         </span>
         <span v-else>大小：{{ formatSize(result.size) }}</span>
       </div>
-      <button class="btn btn-primary btn-lg" :disabled="downloaded" @click="download">
-        {{ downloaded ? '已开始下载' : '下载文件' }}
+      <button class="btn btn-primary btn-lg" @click="download">
+        {{ downloaded ? '重新下载' : '下载文件' }}
       </button>
-      <p class="privacy-note">🔒 为保护隐私，文件在下载后立即从服务器删除，无法重复下载</p>
+      <p v-if="isMobile && !downloaded" class="privacy-note">请点击“下载文件”保存转换结果</p>
+      <p class="privacy-note">🔒 转换结果保留 10 分钟，请及时下载，到期后自动删除</p>
       <p style="margin-top: 14px">
         <button class="btn btn-ghost" @click="reset">再转一个文件</button>
       </p>

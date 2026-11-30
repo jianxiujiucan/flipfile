@@ -83,7 +83,7 @@ const htmlTools = computed(() => tools.filter((t) => t.category === "html"));
         <div class="feature">
           <span class="icon">⚡</span>
           <h3>快，打开即用</h3>
-          <p>无需安装软件，打开网页 3 秒内开始转换，转换完成自动下载。</p>
+          <p>无需安装软件，打开网页即可转换，电脑端自动下载，手机端点击下载。</p>
         </div>
         <div class="feature">
           <span class="icon">🚪</span>
@@ -94,7 +94,7 @@ const htmlTools = computed(() => tools.filter((t) => t.category === "html"));
           <span class="icon">🔒</span>
           <h3>隐私安全</h3>
           <p>
-            文件在转换完成下载后立即从服务器自动删除，我们不留存你的任何文件。
+            原始文件只驻留内存，转换结果临时保留 10 分钟后自动删除，请及时下载。
           </p>
         </div>
       </div>

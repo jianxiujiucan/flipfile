@@ -120,16 +120,16 @@ GS_PATH=C:\Program Files\gs\gs10.04.0\bin\gswin64c.exe
 | POST | /api/auth/register | 注册（用户名 + 邮箱 + 密码，密码需 8 位以上含字母数字） |
 | POST | /api/auth/login | 登录（邮箱或用户名 + 密码），返回 JWT |
 | GET | /api/auth/me | 当前登录用户信息 |
-| POST | /api/convert/:tool | 上传文件并转换（multipart，字段名 `file`），返回一次性下载地址 |
-| GET | /api/download/:id | 下载转换结果，下载完成后立即删除 |
+| POST | /api/convert/:tool | 上传文件并转换（multipart，字段名 `file`），返回 10 分钟内可重试的下载地址 |
+| GET | /api/download/:id | 下载转换结果，支持 Range 请求和失败重试 |
 
 工具 key：`pdf-to-word`、`word-to-pdf`、`pdf-to-jpg`、`jpg-to-pdf`、`jpg-to-png`、`png-to-jpg`、`png-to-webp`、`webp-to-png`、`image-compress`、`pdf-compress`、`pdf-to-html`（AI，需登录）、`image-to-html`（AI，需登录）、`html-to-pdf`、`html-to-png`。
 
 ## 隐私设计
 
 - 上传的原始文件只驻留内存，不落盘
-- 转换产物在**下载完成后立即删除**
-- 兜底：每 5 分钟扫描清理超过 10 分钟未下载的残留文件
+- 转换产物保留 **10 分钟**，到期自动删除
+- 兜底：每 5 分钟扫描清理超过 10 分钟的残留文件
 
 ## 后续规划（需求文档第四、五节）
 

@@ -33,14 +33,19 @@ function onDrop(e: DragEvent): void {
     :class="{ dragging }"
     role="button"
     tabindex="0"
+    aria-label="选择要转换的文件"
     @click="openPicker"
     @keydown.enter="openPicker"
+    @keydown.space.prevent="openPicker"
     @dragover.prevent="dragging = true"
     @dragleave.prevent="dragging = false"
     @drop.prevent="onDrop"
   >
     <span class="upload-icon">📂</span>
-    <p class="upload-main">点击选择，或把文件拖到这里</p>
+    <p class="upload-main">
+      <span class="upload-action-desktop">点击选择，或把文件拖到这里</span>
+      <span class="upload-action-mobile">点击选择文件</span>
+    </p>
     <p class="upload-hint">
       支持 {{ accept.join(' ') }} · 单文件不超过 10MB · 不限次数
       <template v-if="requiresAuth">· <b style="color: var(--primary)">需登录后使用</b></template>
