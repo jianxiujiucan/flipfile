@@ -19,5 +19,6 @@ jobs:
           host: ${{ secrets.FLIPFILE_DEPLOY_HOST }}
           username: ${{ secrets.FLIPFILE_DEPLOY_USER }}
           key: ${{ secrets.FLIPFILE_DEPLOY_KEY }}
+          passphrase: ${{ secrets.FLIPFILE_DEPLOY_KEY_PASSPHRASE }}
           port: ${{ secrets.FLIPFILE_DEPLOY_PORT }}
           script: /opt/flipfile/deploy.sh
