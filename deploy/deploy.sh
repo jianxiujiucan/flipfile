@@ -25,7 +25,18 @@ flock -n 9 || {
 
   sudo /usr/bin/systemctl restart flipfile
   sudo /usr/bin/systemctl is-active --quiet flipfile
-  curl --fail --silent --show-error http://127.0.0.1:3003/api/health
+  # systemctl 返回 active 时 Node 可能尚未监听端口，等待健康检查通过。
+  for attempt in {1..30}; do
+    if curl --fail --silent http://127.0.0.1:3003/api/health; then
+      break
+    fi
+    if [[ "$attempt" -eq 30 ]]; then
+      echo "health check failed after 30 seconds" >&2
+      sudo /usr/bin/systemctl status flipfile --no-pager >&2 || true
+      exit 1
+    fi
+    sleep 1
+  done
   echo
   echo "$(date -Is) deployment finished: $(git rev-parse --short HEAD)"
 } >>"$LOG_FILE" 2>&1
