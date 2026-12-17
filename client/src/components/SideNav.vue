@@ -3,6 +3,7 @@ import { reactive, watch } from "vue";
 import { useRoute } from "vue-router";
 import { tools } from "../config/tools";
 import type { Tool } from "../types";
+import NavIcon from "./NavIcon.vue";
 
 const route = useRoute();
 defineProps<{ mobile?: boolean }>();
@@ -15,9 +16,9 @@ interface Group {
 }
 
 const groups: Group[] = [
-  { key: "pdf", title: "PDF 工具", icon: "📄" },
-  { key: "image", title: "图片工具", icon: "🖼️" },
-  { key: "html", title: "HTML 工具", icon: "🌐" },
+  { key: "pdf", title: "PDF 工具", icon: "pdf" },
+  { key: "image", title: "图片工具", icon: "image" },
+  { key: "html", title: "HTML 工具", icon: "html" },
 ];
 
 /** 分组折叠状态：默认全部展开 */
@@ -50,7 +51,7 @@ watch(
       exact-active-class="active"
       @click="emit('navigate')"
     >
-      <span class="side-icon">🏠</span>
+      <span class="side-icon"><NavIcon name="home" /></span>
       <span class="side-label">首页</span>
     </RouterLink>
 
@@ -61,13 +62,23 @@ watch(
         :aria-expanded="!collapsed[g.key]"
         @click="toggle(g.key)"
       >
-        <span class="side-icon">{{ g.icon }}</span>
+        <span class="side-icon"><NavIcon :name="g.icon" /></span>
         <span class="side-label" :class="{ collapsed: collapsed[g.key] }">{{
           g.title
         }}</span>
-        <span class="side-arrow" :class="{ collapsed: collapsed[g.key] }"
-          >▾</span
+        <svg
+          class="side-arrow"
+          :class="{ collapsed: collapsed[g.key] }"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
+          <path d="m7 9 5 5 5-5" />
+        </svg>
       </button>
       <div v-show="!collapsed[g.key]" class="side-items">
         <RouterLink
@@ -78,7 +89,7 @@ watch(
           active-class="active"
           @click="emit('navigate')"
         >
-          <span class="side-icon">{{ t.badge }}</span>
+          <span class="side-icon"><NavIcon :name="t.key" /></span>
           <span class="side-label">{{ t.shortTitle }}</span>
         </RouterLink>
       </div>

@@ -108,7 +108,9 @@ input {
 }
 
 .side-arrow {
-  font-size: 11px;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
@@ -135,9 +137,20 @@ input {
   transition: all 0.15s ease;
 }
 
-.side-item .side-icon {
-  font-size: 16px;
+.side-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
+  color: inherit;
+}
+
+.side-icon .nav-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .side-item .side-label {
